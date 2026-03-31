@@ -1,0 +1,50 @@
+<h2 class="page-title">Billing & Sales</h2>
+
+<div class="form-section">
+    <div class="form-container" style="flex: 0.5;">
+        <form id="billing-form" onsubmit="submitSaleForm(event)">
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label class="form-label">Select Medicine</label>
+                <select id="sale-item-id" class="form-control" onchange="onSaleItemChange()" required>
+                    <option value="">-- Choose Medicine --</option>
+                </select>
+                <small id="sale-stock-info" style="margin-top: 5px; display: block; font-weight: 600;"></small>
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label class="form-label">Quantity</label>
+                <input type="number" id="sale-qty" class="form-control" placeholder="0" min="1" required />
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label class="form-label">Issued To</label>
+                <input type="text" id="sale-issued-to" class="form-control" placeholder="Ward / Patient" />
+            </div>
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label class="form-label">Sale Date</label>
+                <input type="date" id="sale-date" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Record Bill</button>
+        </form>
+    </div>
+    
+    <div class="table-container">
+        <h3 class="table-title">Billing History</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Medicine</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                        <th>Issued To</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="sales-tbody">
+                    <!-- JS Populated -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

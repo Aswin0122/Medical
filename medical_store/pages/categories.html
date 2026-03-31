@@ -1,0 +1,33 @@
+<h2 class="page-title">Categories Management</h2>
+
+<div class="form-section">
+    <div class="form-container">
+        <form id="category-form" onsubmit="submitCategoryForm(event)">
+            <input type="hidden" id="category-id" />
+            <div class="form-group">
+                <label class="form-label">Category Name</label>
+                <input type="text" id="cat-name" class="form-control" placeholder="Pain Killer" required />
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Add Category</button>
+            </div>
+        </form>
+    </div>
+    
+    <div class="table-container">
+        <h3 class="table-title">Category List</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Category Name</th>
+                    </tr>
+                </thead>
+                <tbody id="category-tbody">
+                    <!-- JS Populated -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

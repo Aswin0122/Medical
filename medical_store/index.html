@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vishnu's Pharmacy - Medical Store Management</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>" />
+</head>
+
+<body>
+
+  <!-- ============================================================ -->
+  <!-- LOGIN PAGE -->
+  <!-- ============================================================ -->
+  <div class="login-page" id="login-page">
+    <div class="login-card">
+      <div style="text-align:center; margin-bottom: 30px;">
+        <i class="fa-solid fa-pills" style="font-size: 50px; color: var(--sidebar-bg); margin-bottom: 15px;"></i>
+        <h1 style="font-size: 24px; color: var(--sidebar-bg);">Vishnu's Pharmacy</h1>
+        <p style="color: var(--text-muted);">Admin Login</p>
+      </div>
+      <form id="login-form" onsubmit="loginUser(event)">
+        <div class="form-group" style="margin-bottom: 20px;">
+          <h1 class="logo-text">Vishnu's <span>Pharmacy</span></h1>
+          <label class="form-label">Username</label>
+          <input type="text" id="login-username" class="form-control" placeholder="admin" value="admin" required />
+        </div>
+        <div class="form-group" style="margin-bottom: 30px;">
+          <label class="form-label">Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••" value="admin123"
+            required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">LOGIN</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MAIN APP -->
+  <!-- ============================================================ -->
+  <div class="app-wrapper" id="app-wrapper" style="display:none">
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-pills"></i></div>
+        <div class="brand-name">Vishnu's Pharmacy</div>
+        <div class="brand-sub">PHARMACY MANAGEMENT</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </div>
+
+        <div class="nav-item" data-page="inventory" onclick="showPage('inventory')">
+          <i class="fa-solid fa-capsules"></i>
+          <span>Medicines</span>
+        </div>
+
+        <div class="nav-item" data-page="suppliers" onclick="showPage('suppliers')">
+          <i class="fa-solid fa-truck-field"></i>
+          <span>Suppliers</span>
+        </div>
+
+        <div class="nav-item" data-page="categories" onclick="showPage('categories')">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Categories</span>
+        </div>
+
+        <div class="nav-item" data-page="sales" onclick="showPage('sales')">
+          <i class="fa-solid fa-file-invoice-dollar"></i>
+          <span>Billing</span>
+        </div>
+
+        <div class="nav-item" data-page="inventory_raw" onclick="showPage('inventory_raw')">
+          <i class="fa-solid fa-warehouse"></i>
+          <span>Inventory</span>
+        </div>
+
+        <div class="nav-item" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1)" onclick="logout()">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div class="main-content">
+
+      <div class="top-bar">
+        VISHNU'S PHARMACY
+      </div>
+
+      <!-- Page Content -->
+      <div class="page-content" id="page-content">
+        <div id="page-loader" style="display:none; text-align:center; padding: 50px;">
+          <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 40px; color: var(--sidebar-bg);"></i>
+          <p style="margin-top: 15px; color: var(--text-muted);">Loading page...</p>
+        </div>
+        <div id="dynamic-content">
+          <!-- Dynamic Content Loaded Here -->
+        </div>
+      </div><!-- /page-content -->
+    </div><!-- /main-content -->
+  </div><!-- /app-wrapper -->
+
+  <div id="toast-container"></div>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
